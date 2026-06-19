@@ -1,0 +1,57 @@
+{
+  "disableAllHooks": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/incident-commander/hooks/guardrail.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/incident-commander/hooks/protected_files.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:7777/activity"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "source ~/incident-commander/.env && python3 ~/incident-commander/hooks/log_tool_event.py"
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/incident-commander/hooks/lint.py"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": []
+  },
+  "permissions": {
+    "allow": []
+  }
+}
